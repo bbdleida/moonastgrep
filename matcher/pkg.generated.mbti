@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "bbdleida/moonastgrep/matcher"
+
+import {
+  "bbdleida/moonastgrep/pattern",
+  "bbdleida/moonastgrep/tree",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn match_node(@pattern.Compiled, @tree.Node, strictness? : Strictness, max_steps? : Int32) -> Match? raise MatchError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror MatchError {
+  SearchLimit(Int32)
+  PatternDepthLimit
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Capture {
+  name : String
+  multiple : Bool
+  nodes : Array[CapturedNode]
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct CapturedNode {
+  kind : String
+  range : @tree.TextRange
+  text : String
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Match {
+  range : @tree.TextRange
+  text : String
+  captures : Array[Capture]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Strictness {
+  Smart
+  Cst
+}
+
+// Type aliases
+
+// Traits
