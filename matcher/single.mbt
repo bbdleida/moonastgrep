@@ -32,10 +32,10 @@ fn MatchState::bind(
   node : @tree.Node,
 ) -> Bool raise MatchError {
   guard name is Some(key) else { return true }
-  if self.bindings.get(key) is Some(previous) {
+  if self.bindings.get(key) is Some(One(previous)) {
     return self.same_structure(previous, node)
   }
-  self.bindings[key] = node
+  self.bindings[key] = One(node)
   self.order.push(key)
   true
 }
@@ -65,7 +65,13 @@ fn MatchState::matches_node(
       } else if leaf is Some(text) {
         node.text() == text && node.children().is_empty()
       } else {
-        self.matches_sequence(children, node.children(), strictness, depth + 1)
+        self.matches_children(
+          kind,
+          children,
+          node.children(),
+          strictness,
+          depth + 1,
+        )
       }
     @pattern.Multiple(_) => false
   }
@@ -73,26 +79,6 @@ fn MatchState::matches_node(
     self.rollback(checkpoint)
   }
   matched
-}
-
-///|
-fn MatchState::matches_sequence(
-  self : MatchState,
-  pattern : ReadOnlyArray[@pattern.Shape],
-  nodes : Array[@tree.Node],
-  strictness : Strictness,
-  depth : Int32,
-) -> Bool raise MatchError {
-  let mut next = 0
-  for node in nodes {
-    if next < pattern.length() &&
-      self.matches_node(pattern[next], node, strictness, depth) {
-      next += 1
-    } else if strictness == Cst || node.is_named() {
-      return false
-    }
-  }
-  next == pattern.length()
 }
 
 ///|

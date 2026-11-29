@@ -38,10 +38,16 @@ pub(all) struct Match {
 }
 
 ///|
+priv enum Value {
+  One(@tree.Node)
+  Many(Array[@tree.Node])
+}
+
+///|
 priv struct MatchState {
   limit : Int32
   mut remaining : Int32
-  bindings : Map[String, @tree.Node]
+  bindings : Map[String, Value]
   order : Array[String]
 }
 
@@ -73,8 +79,10 @@ fn describe(node : @tree.Node) -> CapturedNode {
 ///|
 fn MatchState::result(self : MatchState, node : @tree.Node) -> Match {
   let captures = self.order.map(name => {
-    let value = self.bindings[name]
-    { name, multiple: false, nodes: [describe(value)], }
+    match self.bindings[name] {
+      One(value) => { name, multiple: false, nodes: [describe(value)], }
+      Many(values) => { name, multiple: true, nodes: values.map(describe), }
+    }
   })
   { range: node.range(), text: node.text(), captures, }
 }
