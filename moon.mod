@@ -19,4 +19,5 @@ import {
   "moonbit-community/tree-sitter-python@0.23.6",
   "moonbit-community/tree-sitter-go@0.25.0",
   "moonbit-community/tree-sitter-rust@0.24.0",
+  "moonbitlang/x@0.5.9",
 }
