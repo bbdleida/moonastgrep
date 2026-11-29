@@ -1,4 +1,8 @@
 members = [
   ".",
   "./vendor/tree-sitter-javascript",
+  "./vendor/tree-sitter-typescript",
+  "./vendor/tree-sitter-python",
+  "./vendor/tree-sitter-go",
+  "./vendor/tree-sitter-rust",
 ]

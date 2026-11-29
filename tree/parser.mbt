@@ -8,6 +8,10 @@ pub(all) suberror ParseError {
 #derive(Debug, Eq)
 pub(all) enum Syntax {
   JavaScript
+  TypeScript
+  Python
+  Go
+  Rust
 }
 
 ///|
@@ -21,6 +25,10 @@ pub struct Node {
 pub fn Syntax::parse(self : Syntax, source : Bytes) -> Node raise ParseError {
   let grammar = match self {
     JavaScript => @javascript.language()
+    TypeScript => @typescript.language_typescript()
+    Python => @python.language()
+    Go => @go.language()
+    Rust => @rust.language()
   }
   let parser = @treesitter.Parser::new()
   parser.set_language(grammar) catch {

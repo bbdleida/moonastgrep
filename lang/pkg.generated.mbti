@@ -18,6 +18,10 @@ pub(all) suberror LanguageError {
 #derive(Eq, @debug.Debug)
 pub(all) enum Language {
   JavaScript
+  TypeScript
+  Python
+  Go
+  Rust
 }
 pub fn Language::accepts_path(Self, String) -> Bool
 pub fn Language::from_name(String) -> Self raise LanguageError

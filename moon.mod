@@ -15,4 +15,8 @@ preferred_target = "wasm-gc"
 import {
   "moonbit-community/treesitter@0.1.1",
   "moonbit-community/tree-sitter-javascript@0.25.0",
+  "moonbit-community/tree-sitter-typescript@0.23.2",
+  "moonbit-community/tree-sitter-python@0.23.6",
+  "moonbit-community/tree-sitter-go@0.25.0",
+  "moonbit-community/tree-sitter-rust@0.24.0",
 }

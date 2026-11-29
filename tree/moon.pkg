@@ -1,5 +1,9 @@
 import {
   "moonbit-community/treesitter",
   "moonbit-community/tree-sitter-javascript" @javascript,
+  "moonbit-community/tree-sitter-typescript" @typescript,
+  "moonbit-community/tree-sitter-python" @python,
+  "moonbit-community/tree-sitter-go" @go,
+  "moonbit-community/tree-sitter-rust" @rust,
   "moonbitlang/core/encoding/utf8",
 }

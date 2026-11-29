@@ -92,16 +92,13 @@ pub fn compile(
   source : StringView,
 ) -> Compiled raise PatternError {
   let input = prepare(
-    source,
-    language.name() != "javascript" && language.name() != "typescript",
+    source.trim(),
+    language != @lang.JavaScript && language != @lang.TypeScript,
   )
-  let root = language.syntax().parse(input.bytes) catch {
-      _ => raise InvalidPattern("could not start the language parser")
-    }
-  guard !root.has_error() && effective_root(root) is Some(node) else {
+  guard parse_candidate(language, input) is Some((node, offset)) else {
     raise InvalidPattern("expected one complete syntax node")
   }
-  let shape = assemble(node, input, 0, Map([]))
+  let shape = assemble(node, input, offset, Map([]))
   if shape is Multiple(_) {
     raise InvalidPattern("a multi-node metavariable needs a containing node")
   }
