@@ -1,0 +1,34 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "bbdleida/moonastgrep/pattern"
+
+import {
+  "bbdleida/moonastgrep/lang",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn compile(@lang.Language, StringView) -> Compiled raise PatternError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror PatternError {
+  InvalidPattern(String)
+}
+
+// Types and methods
+pub struct Compiled {
+  // private fields
+}
+pub fn Compiled::language(Self) -> @lang.Language
+pub fn Compiled::root(Self) -> Shape
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Shape {
+  Exact(kind~ : String, leaf~ : String?, children~ : ReadOnlyArray[Shape])
+  Single(name~ : String?, named_only~ : Bool)
+  Multiple(String?)
+}
+
+// Type aliases
+
+// Traits
