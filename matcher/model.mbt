@@ -3,6 +3,7 @@
 pub(all) suberror MatchError {
   SearchLimit(Int32)
   PatternDepthLimit
+  SourceParseError
 }
 
 ///|

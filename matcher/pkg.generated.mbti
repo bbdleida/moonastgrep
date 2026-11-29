@@ -9,6 +9,8 @@ import {
 }
 
 // Values
+pub fn find_all(StringView, @pattern.Compiled, strictness? : Strictness, max_steps? : Int32) -> Array[Match] raise MatchError
+
 pub fn match_node(@pattern.Compiled, @tree.Node, strictness? : Strictness, max_steps? : Int32) -> Match? raise MatchError
 
 // Errors
@@ -16,6 +18,7 @@ pub fn match_node(@pattern.Compiled, @tree.Node, strictness? : Strictness, max_s
 pub(all) suberror MatchError {
   SearchLimit(Int32)
   PatternDepthLimit
+  SourceParseError
 }
 
 // Types and methods

@@ -5,4 +5,5 @@ import {
 
 import {
   "bbdleida/moonastgrep/lang",
+  "moonbitlang/core/encoding/utf8",
 } for "test"

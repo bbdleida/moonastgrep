@@ -6,7 +6,8 @@ test "variadic backtracking consumes a bounded search budget" {
   assert_true(@matcher.match_node(pattern, call) is None)
   try @matcher.match_node(pattern, call, max_steps=3) catch {
     @matcher.SearchLimit(limit) => assert_eq(limit, 3)
-    @matcher.PatternDepthLimit => fail("expected a step limit")
+    @matcher.PatternDepthLimit | @matcher.SourceParseError =>
+      fail("expected a step limit")
   } noraise {
     _ => fail("search should report its limit")
   }
