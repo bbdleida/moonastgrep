@@ -3,6 +3,7 @@ package "bbdleida/moonastgrep/tree"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -17,14 +18,33 @@ pub(all) suberror ParseError {
 pub struct Node {
   // private fields
 }
+pub fn Node::children(Self) -> Array[Self]
+pub fn Node::has_error(Self) -> Bool
+pub fn Node::is_named(Self) -> Bool
+pub fn Node::kind(Self) -> String
+pub fn Node::range(Self) -> TextRange
 pub fn Node::sexp(Self) -> String
 pub fn Node::text(Self) -> String
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Position {
+  row : Int32
+  column : Int32
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Syntax {
   JavaScript
 }
 pub fn Syntax::parse(Self, Bytes) -> Node raise ParseError
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct TextRange {
+  start_byte : Int32
+  end_byte : Int32
+  start : Position
+  end : Position
+}
 
 // Type aliases
 
