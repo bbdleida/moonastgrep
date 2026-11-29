@@ -8,7 +8,7 @@ Native, JS and Wasm-GC, and the command-line program runs on Native and Node.js.
 
 ## Run the example
 
-With the current [MoonBit toolchain](https://www.moonbitlang.com/download):
+Install the current [MoonBit toolchain](https://www.moonbitlang.com/download) and initialize the package index with `moon update`.
 
 ```sh
 moon run --target native cmd/mag -- run -p 'log($ARG)' -l js examples/javascript.js

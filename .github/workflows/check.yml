@@ -42,6 +42,7 @@ jobs:
       - name: Check and test the three supported backends
         run: |
           moon version --all
+          moon update
           moon check --deny-warn --target native,js,wasm-gc
           moon test --deny-warn --target native,js,wasm-gc
       - name: Exercise the native CLI on a fixture
