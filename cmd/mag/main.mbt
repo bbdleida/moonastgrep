@@ -52,8 +52,7 @@ fn run_search(options : Options) -> Bool raise CliError {
 
 ///|
 fn main {
-  let args = @env.args()
-  try parse_options(args[1:]) catch {
+  try parse_options(command_args()) catch {
     UsageError(message) => {
       eprintln("mag: " + message)
       eprintln(usage)

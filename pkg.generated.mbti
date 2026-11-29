@@ -1,12 +1,40 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "bbdleida/moonastgrep"
 
+import {
+  "bbdleida/moonastgrep/lang",
+  "bbdleida/moonastgrep/matcher",
+  "bbdleida/moonastgrep/tree",
+  "moonbitlang/core/debug",
+}
+
 // Values
+pub fn find_all(StringView, @lang.Language, StringView, strictness? : @matcher.Strictness, max_steps? : Int32) -> Array[@matcher.Match] raise MagError
 
 // Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror MagError {
+  InvalidPattern(String)
+  SearchLimit(Int32)
+  PatternDepthLimit
+  SourceParseError
+}
 
 // Types and methods
 
 // Type aliases
+pub using @matcher {type Capture}
+
+pub using @matcher {type CapturedNode}
+
+pub using @lang {type Language}
+
+pub using @matcher {type Match}
+
+pub using @tree {type Position}
+
+pub using @matcher {type Strictness}
+
+pub using @tree {type TextRange}
 
 // Traits

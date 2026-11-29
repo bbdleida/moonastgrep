@@ -44,6 +44,8 @@ jobs:
           moon version --all
           moon check --deny-warn --target native,js,wasm-gc
           moon test --deny-warn --target native,js,wasm-gc
+      - name: Exercise the native CLI on a fixture
+        run: moon run --target native cmd/mag -- run -p 'log($ARG)' -l js --json examples/javascript.js
       - name: Verify formatting and public interfaces
         run: |
           moon fmt --check
