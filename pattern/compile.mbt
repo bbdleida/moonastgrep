@@ -49,7 +49,11 @@ fn assemble(
   input : Prepared,
   offset : Int32,
   names : Map[String, Bool],
+  depth : Int32,
 ) -> Shape raise PatternError {
+  if depth > 256 {
+    raise InvalidPattern("pattern nesting limit exceeded")
+  }
   let kind = node.kind()
   let range = node.range()
   let start = range.start_byte - offset
@@ -80,7 +84,7 @@ fn assemble(
   }
   let shapes : Array[Shape] = []
   for child in children {
-    shapes.push(assemble(child, input, offset, names))
+    shapes.push(assemble(child, input, offset, names, depth + 1))
   }
   Exact(kind~, leaf=None, children=ReadOnlyArray::from_array(shapes[:]))
 }
@@ -98,7 +102,7 @@ pub fn compile(
   guard parse_candidate(language, input) is Some((node, offset)) else {
     raise InvalidPattern("expected one complete syntax node")
   }
-  let shape = assemble(node, input, offset, Map([]))
+  let shape = assemble(node, input, offset, Map([]), 0)
   if shape is Multiple(_) {
     raise InvalidPattern("a multi-node metavariable needs a containing node")
   }
