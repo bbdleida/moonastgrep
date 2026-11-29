@@ -1,0 +1,10 @@
+MoonAstGrep
+
+MoonAstGrep independently implements structural search in MoonBit.
+
+- ast-grep (MIT) describes the reference pattern and metavariable semantics.
+  https://github.com/ast-grep/ast-grep
+- moonbit-community/treesitter (MIT) and its grammar modules supply parsing.
+  https://github.com/moonbit-community/treesitter
+- Grammar modules ship under their own published notices. Bundled MoonAstGrep
+  examples and test fixtures were written for this repository.
