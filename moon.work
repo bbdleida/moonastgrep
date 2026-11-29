@@ -1,0 +1,4 @@
+members = [
+  ".",
+  "./vendor/tree-sitter-javascript",
+]

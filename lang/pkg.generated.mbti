@@ -1,0 +1,30 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "bbdleida/moonastgrep/lang"
+
+import {
+  "bbdleida/moonastgrep/tree",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror LanguageError {
+  UnknownLanguage(String)
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Language {
+  JavaScript
+}
+pub fn Language::accepts_path(Self, String) -> Bool
+pub fn Language::from_name(String) -> Self raise LanguageError
+pub fn Language::name(Self) -> String
+pub fn Language::parse(Self, StringView) -> @tree.Node raise @tree.ParseError
+pub fn Language::syntax(Self) -> @tree.Syntax
+
+// Type aliases
+
+// Traits

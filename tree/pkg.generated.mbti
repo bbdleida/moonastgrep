@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "bbdleida/moonastgrep/tree"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror ParseError {
+  ParserUnavailable(String)
+}
+
+// Types and methods
+pub struct Node {
+  // private fields
+}
+pub fn Node::sexp(Self) -> String
+pub fn Node::text(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Syntax {
+  JavaScript
+}
+pub fn Syntax::parse(Self, Bytes) -> Node raise ParseError
+
+// Type aliases
+
+// Traits
